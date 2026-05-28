@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Explain It Like I'm in 5th Grade
 
-## Getting Started
+A full-stack GPT wrapper app that uses OpenAI to break down any topic into simple, 5th-grade-friendly explanations with helpful analogies.
 
-First, run the development server:
+Built with the stack from [GPT Wrapper Apps](https://www.gptwrapperapps.com/blog/how-to-make-a-gpt-wrapper-app): **Next.js**, **React**, **Tailwind CSS**, and **Next.js API Routes**.
+
+## Features
+
+- Enter any topic and get a structured explanation
+- Step-by-step breakdown at a 5th-grade reading level
+- 2–3 creative analogies per topic
+- Fun facts and a quick brain teaser
+- Google Analytics 4 for visitor tracking
+- Clean, animated UI with Framer Motion
+
+## Quick Start
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure environment variables
+
+Copy the example env file and add your keys:
+
+```bash
+cp .env.example .env.local
+```
+
+| Variable | Description |
+|----------|-------------|
+| `OPENAI_API_KEY` | Your OpenAI API key ([get one here](https://platform.openai.com/api-keys)) |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 Measurement ID (format: `G-XXXXXXXXXX`) |
+
+### 3. Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Google Analytics Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Go to [Google Analytics](https://analytics.google.com) and create a property.
+2. Create a **Web** data stream for your site.
+3. Copy the **Measurement ID** (starts with `G-`).
+4. Add it to `.env.local` as `NEXT_PUBLIC_GA_MEASUREMENT_ID`.
+5. Deploy and visit your site — data appears in Analytics within 24–48 hours.
 
-## Learn More
+Custom events tracked:
 
-To learn more about Next.js, take a look at the following resources:
+- `explanation_generated` — when a user gets a successful explanation
+- `explanation_error` — when generation fails
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy to Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm i -g vercel
+vercel
+```
 
-## Deploy on Vercel
+Add environment variables in the Vercel dashboard (Settings → Environment Variables):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `OPENAI_API_KEY`
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── api/explain/route.ts   # OpenAI API endpoint
+│   ├── layout.tsx             # Root layout + GA
+│   └── page.tsx               # Main page
+├── components/
+│   ├── TopicExplainer.tsx     # Main form + generation
+│   ├── ExplanationResult.tsx  # Formatted output
+│   ├── GoogleAnalytics.tsx    # GA4 scripts
+│   └── Header.tsx
+└── lib/
+    ├── openai.ts              # OpenAI client
+    ├── prompts.ts             # 5th-grader system prompt
+    └── analytics.ts           # Event tracking helper
+```
+
+## Tech Stack
+
+- **Frontend:** Next.js 16, React 19, Tailwind CSS 4, Framer Motion, Lucide icons
+- **Backend:** Next.js API Routes (serverless)
+- **AI:** OpenAI GPT-4o-mini
+- **Analytics:** Google Analytics 4
+- **Deploy:** Vercel (recommended)

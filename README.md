@@ -1,4 +1,5 @@
 # Explain It Like I'm in 5th Grade
+<img width="1124" height="774" alt="image" src="https://github.com/user-attachments/assets/6779a178-5939-4114-b49f-dfcacb59ee29" />
 
 A full-stack GPT wrapper app that uses OpenAI to break down any topic into simple, 5th-grade-friendly explanations with helpful analogies.
 

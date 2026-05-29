@@ -27,7 +27,7 @@ npm install
 
 ### 2. Configure environment variables
 
-Copy the example env file and add your keys:
+Copy the example env file and add keys:
 
 ```bash
 cp .env.example .env.local
@@ -52,7 +52,7 @@ Open [http://localhost:3000](http://localhost:3000).
 2. Create a **Web** data stream for your site.
 3. Copy the **Measurement ID** (starts with `G-`).
 4. Add it to `.env.local` as `NEXT_PUBLIC_GA_MEASUREMENT_ID`.
-5. Deploy and visit your site — data appears in Analytics within 24–48 hours.
+5. Deploy and visit site — data appears in Analytics within 24–48 hours.
 
 Custom events tracked:
 
@@ -93,7 +93,7 @@ src/
 ## Tech Stack
 
 - **Frontend:** Next.js 16, React 19, Tailwind CSS 4, Framer Motion, Lucide icons
-- **Backend:** Next.js API Routes (serverless)
+- **Backend:** Next.js API Routes 
 - **AI:** OpenAI GPT-4o-mini
 - **Analytics:** Google Analytics 4
-- **Deploy:** Vercel (recommended)
+- **Deploy:** Vercel

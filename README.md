@@ -4,6 +4,9 @@ A full-stack GPT wrapper app that uses OpenAI to break down any topic into simpl
 
 Built with the stack from [GPT Wrapper Apps](https://www.gptwrapperapps.com/blog/how-to-make-a-gpt-wrapper-app): **Next.js**, **React**, **Tailwind CSS**, and **Next.js API Routes**.
 
+## Deployed link: https://education-translator.vercel.app/ 
+
+
 ## Features
 
 - Enter any topic and get a structured explanation
